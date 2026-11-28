@@ -1,0 +1,41 @@
+name: Update Shadowrocket rules
+
+on:
+  schedule:
+    # 09:37 in China Standard Time
+    - cron: '37 1 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/update-rules.yml'
+      - 'build_rules.py'
+      - 'profile.conf.in'
+      - 'test_build_rules.py'
+
+concurrency:
+  group: shadowrocket-rules-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Test the rule builder
+        run: python3 -m unittest -v
+      - name: Download, validate, and rebuild the profile
+        run: python3 build_rules.py
+      - name: Publish changed rules
+        run: |
+          git add -- shadowrocket-ios.conf
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Refresh Shadowrocket rules'
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
