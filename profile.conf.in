@@ -30,6 +30,7 @@ udp-policy-not-supported-behaviour = REJECT
 
 [Rule]
 # 本地例外放在自动生成的规则前
+DOMAIN,msmp.abchina.com.cn,REJECT
 DOMAIN,localhost,DIRECT
 DOMAIN-SUFFIX,local,DIRECT
 DOMAIN-SUFFIX,lan,DIRECT

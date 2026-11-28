@@ -203,6 +203,7 @@ def validate(profile, counts, previous):
 
     # Sample real services to catch an accidental blanket suffix or priority change.
     cases = {
+        'msmp.abchina.com.cn': 'REJECT',
         'captive.apple.com': 'DIRECT', 'api.push.apple.com': 'DIRECT',
         'api.mch.weixin.qq.com': 'DIRECT', 'www.taobao.com': 'DIRECT',
         'api.bilibili.com': 'DIRECT', 'www.12306.cn': 'DIRECT',
