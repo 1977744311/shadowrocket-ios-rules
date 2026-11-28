@@ -28,7 +28,9 @@ jobs:
       - name: Test the rule builder
         run: python3 -m unittest -v
       - name: Download, validate, and rebuild the profile
-        run: python3 build_rules.py
+        run: |
+          python3 build_rules.py --update-url \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/${GITHUB_REF_NAME}/shadowrocket-ios.conf"
       - name: Publish changed rules
         run: |
           git add -- shadowrocket-ios.conf

@@ -4,11 +4,9 @@
 
 ## 导入到 iPhone
 
-1. 登录 GitHub，在仓库下载最新的 [shadowrocket-ios.conf](shadowrocket-ios.conf)，保存到 iPhone「文件」或 iCloud Drive。也可以在电脑下载后通过 AirDrop 传给 iPhone。
-2. 保留当前配置，在 Shadowrocket 的「配置 → 从云导入」选中下载的文件。[Shadowrocket 配置导入说明](https://github.com/LOWERTOP/Shadowrocket/wiki#配置文件)
-3. 点击新配置并选择「使用配置」。回到首页，将「全局路由」设为「配置」，选中原来能用的节点，再重新连接。切回原配置即可恢复。
-
-仓库设为私有，文件通过登录后的 GitHub 或带授权请求头的 API 下载。GitHub Actions 每天更新仓库里的文件，iPhone 导入的是当次下载的版本。[GitHub 文件下载接口](https://docs.github.com/en/rest/repos/contents#get-repository-content)
+1. 在 Shadowrocket 打开「配置 → 右上角 +」，粘贴订阅地址并下载。之前通过本地文件导入的用户也从此地址导入一次。[公开订阅地址](https://raw.githubusercontent.com/1977744311/shadowrocket-ios-rules/refs/heads/main/shadowrocket-ios.conf)
+2. 点击新配置并选择「使用配置」。回到首页，将「全局路由」设为「配置」，选中原来能用的节点，再重新连接。切回原配置即可恢复。[Shadowrocket 配置导入说明](https://github.com/LOWERTOP/Shadowrocket/wiki#配置文件)
+3. 在「设置 → 自动更新 → 配置」开启「自动后台更新」，间隔设为 1 天，并在 iOS「设置 → 通用 → 后台 App 刷新」允许 Shadowrocket 刷新。也可以在配置页手动点「更新配置」。[Shadowrocket 自动更新说明](https://github.com/LOWERTOP/Shadowrocket/wiki#自动更新)
 
 ## 两个上游实际差异
 
@@ -25,7 +23,7 @@
 
 ## 每日构建
 
-GitHub Actions 在默认分支安排每天北京时间 **09:37** 构建，并支持手动运行。它先跑回归测试，再下载和校验上游，收到有效的新内容时提交 `shadowrocket-ios.conf`。遇到下载或校验失败时，仓库继续提供上次成功构建的版本。[GitHub Actions 定时触发规则](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+GitHub Actions 在默认分支安排每天北京时间 **09:37** 构建，并支持手动运行。它先跑回归测试，再下载和校验上游，收到有效的新内容时提交 `shadowrocket-ios.conf`。生成的配置设置了 `update-url`，手机会从同一地址获取新版，后台更新时间由 iOS 调度。遇到下载或校验失败时，订阅继续提供上次成功构建的版本。[GitHub Actions 定时触发规则](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 本地构建需要 Python 3.10 或更新版本。读取固定快照时，可以通过 `--johnshall` 和 `--china` 传入本地文件。
 
