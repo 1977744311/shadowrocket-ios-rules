@@ -210,6 +210,8 @@ def validate(profile, counts, previous):
         'datagather.rokid.com': 'DIRECT', 'forum-ugc-api.rokid.com': 'DIRECT',
         'rcs.rokid.com': 'DIRECT', 's.rokid.com': 'DIRECT',
         'basecloud.rokidcdn.com': 'DIRECT',
+        'proj-xtrace-a72d43a22446a29db31885a78e82f2c6-cn-hangzhou.'
+        'cn-hangzhou.log.aliyuncs.com': 'DIRECT',
         'graph.facebook.com': 'PROXY', 'api.telegram.org': 'PROXY',
         'www.youtube.com': 'PROXY', 'raw.githubusercontent.com': 'PROXY',
         'browserleaks.com': 'PROXY', 'unlisted-name.example': 'PROXY',

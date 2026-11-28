@@ -73,6 +73,8 @@ class RuleBuilderTests(unittest.TestCase):
         cases = {
             'datagather.rokid.com': 'DIRECT', 'forum-ugc-api.rokid.com': 'DIRECT',
             'rcs.rokid.com': 'DIRECT', 's.rokid.com': 'DIRECT', 'basecloud.rokidcdn.com': 'DIRECT',
+            'proj-xtrace-a72d43a22446a29db31885a78e82f2c6-cn-hangzhou.'
+            'cn-hangzhou.log.aliyuncs.com': 'DIRECT',
             'other.rokid.com': 'PROXY', 'other.rokidcdn.com': 'REJECT',
         }
         for host, policy in cases.items():
