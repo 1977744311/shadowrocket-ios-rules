@@ -63,10 +63,11 @@ class RuleBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'HTTPS URL'):
             build_rules.update_url_setting('https://example.com/file.conf\nipv6=false')
 
-    def test_rokid_overrides_apply_only_to_the_listed_hosts(self):
+    def test_rokid_suffixes_and_specific_log_host_override_upstream(self):
         johnshall = JOHNSHALL.replace('[Rule]\n', '[Rule]\n'
                                      'DOMAIN-SUFFIX,rokid.com,PROXY\n'
-                                     'DOMAIN-SUFFIX,rokidcdn.com,REJECT\n')
+                                     'DOMAIN-SUFFIX,rokidcdn.com,REJECT\n'
+                                     'DOMAIN-SUFFIX,log.aliyuncs.com,PROXY\n')
         template = (build_rules.ROOT / 'profile.conf.in').read_text(encoding='utf-8')
         profile, _, _, _ = build_rules.render(johnshall, china_list('domain:example.cn'), template, None)
         rules = list(build_rules.config_rules(profile))
@@ -75,7 +76,9 @@ class RuleBuilderTests(unittest.TestCase):
             'rcs.rokid.com': 'DIRECT', 's.rokid.com': 'DIRECT', 'basecloud.rokidcdn.com': 'DIRECT',
             'proj-xtrace-a72d43a22446a29db31885a78e82f2c6-cn-hangzhou.'
             'cn-hangzhou.log.aliyuncs.com': 'DIRECT',
-            'other.rokid.com': 'PROXY', 'other.rokidcdn.com': 'REJECT',
+            'rokid.com': 'DIRECT', 'rokidcdn.com': 'DIRECT',
+            'new.rokid.com': 'DIRECT', 'new.rokidcdn.com': 'DIRECT',
+            'notrokid.com': 'PROXY', 'another.cn-hangzhou.log.aliyuncs.com': 'PROXY',
         }
         for host, policy in cases.items():
             with self.subTest(host=host):
