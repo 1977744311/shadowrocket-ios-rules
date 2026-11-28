@@ -49,6 +49,13 @@ DOMAIN,api.mch.weixin.qq.com,DIRECT
 DOMAIN,openapi.alipay.com,DIRECT
 DOMAIN,passport.bilibili.com,DIRECT
 
+# Rokid
+DOMAIN,datagather.rokid.com,DIRECT
+DOMAIN,forum-ugc-api.rokid.com,DIRECT
+DOMAIN,rcs.rokid.com,DIRECT
+DOMAIN,s.rokid.com,DIRECT
+DOMAIN,basecloud.rokidcdn.com,DIRECT
+
 # 明确需要代理的域名保留上游优先级
 @@PROXY_DOMAINS@@
 

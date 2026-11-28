@@ -63,6 +63,22 @@ class RuleBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'HTTPS URL'):
             build_rules.update_url_setting('https://example.com/file.conf\nipv6=false')
 
+    def test_rokid_overrides_apply_only_to_the_listed_hosts(self):
+        johnshall = JOHNSHALL.replace('[Rule]\n', '[Rule]\n'
+                                     'DOMAIN-SUFFIX,rokid.com,PROXY\n'
+                                     'DOMAIN-SUFFIX,rokidcdn.com,REJECT\n')
+        template = (build_rules.ROOT / 'profile.conf.in').read_text(encoding='utf-8')
+        profile, _, _, _ = build_rules.render(johnshall, china_list('domain:example.cn'), template, None)
+        rules = list(build_rules.config_rules(profile))
+        cases = {
+            'datagather.rokid.com': 'DIRECT', 'forum-ugc-api.rokid.com': 'DIRECT',
+            'rcs.rokid.com': 'DIRECT', 's.rokid.com': 'DIRECT', 'basecloud.rokidcdn.com': 'DIRECT',
+            'other.rokid.com': 'PROXY', 'other.rokidcdn.com': 'REJECT',
+        }
+        for host, policy in cases.items():
+            with self.subTest(host=host):
+                self.assertEqual(build_rules.domain_policy(rules, host), policy)
+
     def test_validation_refuses_early_ips_missing_no_resolve_and_abrupt_changes(self):
         counts = build_rules.MINIMUM_COUNTS
         for profile, error in [
