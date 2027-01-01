@@ -84,6 +84,23 @@ class RuleBuilderTests(unittest.TestCase):
             with self.subTest(host=host):
                 self.assertEqual(build_rules.domain_policy(rules, host), policy)
 
+    def test_direct_exceptions_only_override_the_two_exact_hosts(self):
+        source = JOHNSHALL.replace('[Rule]\n', '[Rule]\n'
+                                   'DOMAIN-SUFFIX,oss-accelerate.aliyuncs.com,REJECT\n'
+                                   'DOMAIN-SUFFIX,stevensunny.fun,PROXY\n')
+        template = (build_rules.ROOT / 'profile.conf.in').read_text(encoding='utf-8')
+        profile, *_ = build_rules.render(source, china_list('domain:example.cn'), template, None)
+        rules = list(build_rules.config_rules(profile))
+        for host, expected in {
+            'alibaba-cn-pvg-00001.oss-accelerate.aliyuncs.com': 'DIRECT',
+            'gpt.stevensunny.fun': 'DIRECT',
+            'other.oss-accelerate.aliyuncs.com': 'REJECT',
+            'other.stevensunny.fun': 'PROXY',
+            'sub.gpt.stevensunny.fun': 'PROXY',
+        }.items():
+            with self.subTest(host=host):
+                self.assertEqual(build_rules.domain_policy(rules, host), expected)
+
     def test_validation_refuses_early_ips_missing_no_resolve_and_abrupt_changes(self):
         counts = build_rules.MINIMUM_COUNTS
         for profile, error in [

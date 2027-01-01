@@ -205,6 +205,8 @@ def validate(profile, counts, previous):
     cases = {
         'msmp.abchina.com.cn': 'REJECT',
         'captive.apple.com': 'DIRECT', 'api.push.apple.com': 'DIRECT',
+        'alibaba-cn-pvg-00001.oss-accelerate.aliyuncs.com': 'DIRECT',
+        'gpt.stevensunny.fun': 'DIRECT',
         'api.mch.weixin.qq.com': 'DIRECT', 'www.taobao.com': 'DIRECT',
         'api.bilibili.com': 'DIRECT', 'www.12306.cn': 'DIRECT',
         'ec2.cn-north-1.amazonaws.com.cn': 'DIRECT',
